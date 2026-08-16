@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <title>FernieX — эмулятор телефона</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap');
@@ -31,7 +31,7 @@
 }
 
 *{box-sizing:border-box; margin:0; padding:0;}
-html,body{height:100%;}
+html,body{height:100%; touch-action:manipulation; -webkit-text-size-adjust:100%; text-size-adjust:100%;}
 body{
   font-family: var(--font-b);
   color: var(--text);
@@ -248,6 +248,7 @@ body{
 .g5{background:linear-gradient(145deg,#ffd166,#e0a233);}
 .g6{background:linear-gradient(145deg,#c78bff,#8b5fe0);}
 .g7{background:linear-gradient(145deg,#6cc7ff,#3f8fe0);}
+.g8{background:linear-gradient(145deg,#5ee0a0,#2ea86f);}
 .bot-glyph{ background:linear-gradient(145deg, var(--accent-2), var(--accent)); }
 .css-icon{ width:27px; height:27px; display:block; position:relative; color:#fff; }
 .icon-calendar{ border:2px solid currentColor; border-radius:6px; }
@@ -267,6 +268,20 @@ body{
 .icon-bank{ width:20px; height:20px; border:2px solid currentColor; border-radius:3px; position:relative; }
 .icon-bank::before{ content:''; position:absolute; left:0; right:0; top:6px; height:2px; background:currentColor; }
 .icon-bank::after{ content:''; position:absolute; left:2px; width:6px; height:4px; bottom:2px; background:currentColor; box-shadow:8px 0 0 currentColor; }
+.icon-market{ width:19px; height:15px; border:2px solid currentColor; border-radius:3px; position:relative; margin-top:6px; }
+.icon-market::before{ content:''; position:absolute; left:3px; right:3px; top:-7px; height:7px; border:2px solid currentColor; border-bottom:0; border-radius:7px 7px 0 0; }
+.market-balance{ background:var(--card); border:1px solid var(--border); border-radius:14px; padding:12px 14px; font-size:13px; color:var(--text-dim); }
+.market-balance b{ color:var(--accent); font-family:var(--font-m); }
+.market-tabs{ display:flex; gap:8px; overflow-x:auto; padding-bottom:4px; scrollbar-width:none; -ms-overflow-style:none; }
+.market-tabs::-webkit-scrollbar{ display:none; }
+.market-tab{ flex-shrink:0; background:var(--card); border:1px solid var(--border); border-radius:12px; padding:8px 14px; font:600 12px var(--font-b); color:var(--text-dim); cursor:pointer; white-space:nowrap; }
+.market-tab.active{ background:linear-gradient(135deg,var(--accent-2),var(--accent)); color:#fff; border-color:transparent; }
+.market-item{ display:flex; justify-content:space-between; align-items:center; background:var(--card); border:1px solid var(--border); border-radius:14px; padding:12px 14px; margin-top:8px; gap:10px; }
+.market-item-name{ font:600 13px var(--font-b); color:var(--text); }
+.market-item-price{ font-size:12px; color:var(--text-dim); margin-top:3px; }
+.market-item button{ flex-shrink:0; border:0; border-radius:10px; padding:9px 14px; background:rgba(79,179,255,.14); color:var(--accent); font:600 12px var(--font-b); cursor:pointer; }
+.market-item button:disabled{ background:rgba(57,217,138,.12); color:var(--success); cursor:default; }
+.market-empty{ text-align:center; color:var(--text-dim); font-size:12px; padding:20px 0; }
 .dock .css-icon{ transform:scale(.86); }
 .appbar .avatar .css-icon{ width:19px; height:19px; }
 .appbar .avatar .icon-bot{ height:15px; margin-top:3px; }
@@ -329,8 +344,7 @@ body{
 .bank-recipient-chip small{ color:var(--text-dim); font-size:12px; }
 
 .bank-field-card{ margin-top:14px; }
-.bank-field-card input{ width:100%; padding:16px; border-radius:16px; background:var(--card); border:1px solid var(--border); color:var(--text); font:600 15px var(--font-m); letter-spacing:.06em; outline:none; }
-
+.bank-field-card input{ width:100%; padding:16px; border-radius:16px; background:var(--card); border:1px solid var(--border); color:var(--text); font:600 16px var(--font-m); letter-spacing:.06em; outline:none; }
 .bank-amount-block{ margin-top:16px; background:var(--card); border:1px solid var(--border); border-radius:16px; padding:16px; }
 .bank-amount-block label{ font-size:12px; color:var(--text-dim); }
 .bank-amount-block input{ width:100%; background:transparent; border:0; outline:none; color:var(--text); font-family:var(--font-d); font-size:30px; font-weight:800; margin-top:4px; }
@@ -345,8 +359,7 @@ body{
 .bank-from-block b{ display:block; font-size:16px; margin-top:2px; }
 .bank-from-block .sub{ color:var(--text-dim); font-size:12px; margin-top:2px; }
 
-.bank-comment{ width:100%; margin-top:14px; padding:14px 16px; border-radius:16px; background:var(--card); border:1px solid var(--border); color:var(--text); font:400 13px var(--font-b); outline:none; }
-
+.bank-comment{ width:100%; margin-top:14px; padding:14px 16px; border-radius:16px; background:var(--card); border:1px solid var(--border); color:var(--text); font:400 16px var(--font-b); outline:none; }
 .bank-send-btn{ width:100%; margin-top:18px; border:0; border-radius:16px; padding:16px; background:var(--success); color:#0a1a12; font:700 15px var(--font-b); cursor:pointer; }
 .bank-send-btn:disabled{ opacity:.5; }
 
@@ -447,6 +460,7 @@ body{
   width:100%; background:transparent; border:none; outline:none; color:var(--text);
   font-family:var(--font-m); font-size:17px; margin-top:4px; letter-spacing:.02em;
 }
+input, textarea, select{ font-size:16px; }
 .field input::placeholder{ color:var(--text-faint); font-family:var(--font-b); }
 .field input:-webkit-autofill,
 .field input:-webkit-autofill:hover,
@@ -882,6 +896,7 @@ body{
             <div class="app-icon" onclick="openGenericApp(event, 'view-calculator')"><div class="glyph calc-glyph" id="calculatorIcon"><i class="css-icon icon-calculator"></i></div><span>Калькулятор</span></div>
             <div class="app-icon" onclick="openGenericApp(event, 'view-operator')"><div class="glyph g7" id="operatorIcon"><i class="css-icon icon-sim"></i></div><span>Оператор</span></div>
             <div class="app-icon" onclick="openGenericApp(event, 'view-bank')"><div class="glyph g5" id="bankIcon"><i class="css-icon icon-bank"></i></div><span>Банк</span></div>
+            <div class="app-icon" onclick="openGenericApp(event, 'view-marketplace')"><div class="glyph g8" id="marketplaceIcon"><i class="css-icon icon-market"></i></div><span>Маркетплейс</span></div>
             <div class="app-icon" onclick="openApp(event)">
               <div class="glyph bot-glyph"><i class="css-icon icon-bot"></i><span class="badge" id="botBadge">1</span></div>
               <span>Bot Access</span>
@@ -1292,6 +1307,15 @@ body{
           </div>
         </div>
 
+        <!-- MARKETPLACE -->
+        <div class="view" id="view-marketplace">
+          <div class="appbar"><div class="back" onclick="closeGenericApp('view-marketplace', 'marketplaceIcon')">‹</div><div class="avatar"><i class="css-icon icon-market"></i></div><div><div class="title">Маркетплейс</div><div class="subtitle" id="marketplaceStatus">Каталог товаров</div></div></div>
+          <div class="appbody">
+            <div class="market-balance">Баланс: <b id="marketBalance">—</b></div>
+            <div class="market-list" id="marketList"></div>
+          </div>
+        </div>
+
       </div>
     </div>
   </div>
@@ -1490,8 +1514,8 @@ function openGenericApp(evt, viewId){
   if(viewId === 'view-calendar') calRenderMonth();
   if(viewId === 'view-operator') loadOperatorApp();
   if(viewId === 'view-bank') bankLoad();
+  if(viewId === 'view-marketplace') loadMarketplaceApp();
 }
-
 function closeGenericApp(viewId, iconId){
   const view = document.getElementById(viewId);
   const homeView = document.getElementById('view-home');
@@ -1947,6 +1971,70 @@ async function operatorBlockTariff(){
   try{ await operatorRequest('block'); }catch(e){ alert(e.message); }
 }
 
+let marketItems = null;
+
+async function loadMarketplaceApp(){
+  if(!session){
+    document.getElementById('marketplaceStatus').textContent = 'Нужна авторизация в Bot Access';
+    document.getElementById('marketBalance').textContent = '—';
+    document.getElementById('marketList').innerHTML = '<div class="market-empty">Войдите в Bot Access, чтобы открыть маркетплейс.</div>';
+    return;
+  }
+  document.getElementById('marketplaceStatus').textContent = 'Загрузка…';
+  try{
+    const r = await fetch(`${FERNIE_API}/api/shopmarket/catalog/${session.userId}`);
+    const d = await r.json();
+    if(!d || d.success === false){
+      document.getElementById('marketplaceStatus').textContent = 'Нет соединения';
+      document.getElementById('marketList').innerHTML = `<div class="market-empty">${d?.error || 'Сервис маркетплейса недоступен.'}</div>`;
+      return;
+    }
+    marketItems = d.items || [];
+    document.getElementById('marketBalance').textContent = `${Number(d.balance||0).toLocaleString('ru-RU')} ₽`;
+    document.getElementById('marketplaceStatus').textContent = 'Каталог товаров';
+    marketRenderList();
+  }catch(e){
+    console.error('Ошибка загрузки Маркетплейса:', e);
+    document.getElementById('marketplaceStatus').textContent = 'Нет соединения';
+    document.getElementById('marketList').innerHTML = '<div class="market-empty">Сервис маркетплейса недоступен или бот не запущен.</div>';
+  }
+}
+
+function marketRenderList(){
+  const el = document.getElementById('marketList');
+  if(!marketItems || !marketItems.length){
+    el.innerHTML = '<div class="market-empty">В магазине пока нет товаров.</div>';
+    return;
+  }
+  el.innerHTML = marketItems.map(item=>{
+    const maxed = item.max != null && item.owned >= item.max;
+    const ownedLabel = item.is_pack
+      ? `У вас: ${item.owned} шт.${item.active ? ' 🟢 надет' : ''}`
+      : (item.owned > 0 ? `У вас: ${item.owned} шт.` : '');
+    return `<div class="market-item">
+      <div>
+        <div class="market-item-name">${item.name}</div>
+        <div class="market-item-price">${Number(item.price).toLocaleString('ru-RU')} ₽${item.is_pack ? ' / пачка (10 шт.)' : ''}</div>
+        ${ownedLabel ? `<div class="market-item-price">${ownedLabel}</div>` : ''}
+      </div>
+      <button type="button" ${maxed?'disabled':''} onclick="marketBuy('${item.name}')">${maxed?'Максимум':'Купить'}</button>
+    </div>`;
+  }).join('');
+}
+
+async function marketBuy(itemName){
+  if(!session) return alert('Сначала войдите в Bot Access.');
+  try{
+    const r = await fetch(`${FERNIE_API}/api/shopmarket/buy/${session.userId}`, {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({item_name:itemName})});
+    const d = await r.json();
+    if(!d.success){ alert(d.error || 'Не удалось выполнить покупку'); return; }
+    alert(`Покупка совершена: ${d.item_name} ×${d.added}`);
+    await loadMarketplaceApp();
+  }catch(e){
+    alert('Ошибка соединения с маркетплейсом');
+  }
+}
+
 async function loadDeviceInfo(){
   if(!session) return;
   document.getElementById('deviceModelName').textContent = '…';
@@ -2039,6 +2127,7 @@ function selectWallpaper(index){
   document.querySelectorAll('.wallpaper-option').forEach(el => el.classList.remove('selected'));
   document.querySelectorAll('.wallpaper-option')[index].classList.add('selected');
   
+  localStorage.removeItem('fernie_wallpaper_custom');
   localStorage.setItem('fernie_wallpaper', index);
   applyWallpaper(index);
 }
